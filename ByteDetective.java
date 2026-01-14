@@ -83,10 +83,19 @@ public class ByteDetective {
      * Example: byte value 72 becomes "48" in hex
      */
     public static void displayAsHex() {
-        // TODO: Similar structure to readAllBytes()
-        // TODO: But use String.format("%02X ", byteValue) for display
-        
-        System.out.println("TODO: Implement displayAsHex()");
+        try (FileInputStream fis = new FileInputStream(MYSTERY_FILE)) {
+            int b = fis.read();
+            int total_bytes = 0;
+            while ((b = fis.read()) != -1) {
+                System.out.print(String.format("%02X", b) + " ");
+                total_bytes++;
+                }
+            System.out.println("\nTotal Bytes: " + total_bytes);
+        } catch (FileNotFoundException e) {
+            System.err.println("Error: File not found - " + MYSTERY_FILE);
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        }
     }
     
     /**
