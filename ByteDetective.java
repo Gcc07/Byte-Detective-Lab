@@ -54,7 +54,7 @@ public class ByteDetective {
      */
     public static void readAllBytes() {
         try (FileInputStream fis = new FileInputStream(MYSTERY_FILE)) {
-            int b = fis.read();
+            int b;
             int total_bytes = 0;
             while ((b = fis.read()) != -1) {
                 System.out.print(b + " ");
@@ -84,13 +84,11 @@ public class ByteDetective {
      */
     public static void displayAsHex() {
         try (FileInputStream fis = new FileInputStream(MYSTERY_FILE)) {
-            int b = fis.read();
-            int total_bytes = 0;
+            int b;
             while ((b = fis.read()) != -1) {
                 System.out.print(String.format("%02X", b) + " ");
-                total_bytes++;
                 }
-            System.out.println("\nTotal Bytes: " + total_bytes);
+            System.out.println("");
         } catch (FileNotFoundException e) {
             System.err.println("Error: File not found - " + MYSTERY_FILE);
         } catch (IOException e) {
@@ -117,10 +115,17 @@ public class ByteDetective {
      * Hint: If mystery.bin contains "Hello", you should see those letters
      */
     public static void attemptAsAscii() {
-        // TODO: Same loop pattern
-        // TODO: Cast to char and print: System.out.print((char) byteValue);
-        
-        System.out.println("TODO: Implement attemptAsAscii()");
+        try (FileInputStream fis = new FileInputStream(MYSTERY_FILE)) {
+            int b;
+            while ((b = fis.read()) != -1) {
+                System.out.print((char)b);
+                }
+            System.out.println("");
+        } catch (FileNotFoundException e) {
+            System.err.println("Error: File not found - " + MYSTERY_FILE);
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        }
     }
     
     /**
@@ -145,26 +150,28 @@ public class ByteDetective {
      * Average: 78.5
      */
     public static void analyzeFile() {
-        // TODO: Initialize tracking variables:
-        //       int count = 0;
-        //       int min = 256;  (start higher than any byte)
-        //       int max = -1;   (start lower than any byte)
-        //       long sum = 0;   (use long to avoid overflow)
+        int count = 0;
+        int min = 256; 
+        int max = -1; 
+        long sum = 0;  
         
-        // TODO: Read file with standard loop
-        //       Inside loop:
-        //         - Increment count
-        //         - Update min if byteValue < min
-        //         - Update max if byteValue > max
-        //         - Add byteValue to sum
-        
-        // TODO: After loop, calculate and display:
-        //       - Total bytes (count)
-        //       - Min value
-        //       - Max value
-        //       - Average (sum / count as a double)
-        
-        System.out.println("TODO: Implement analyzeFile()");
+        try (FileInputStream fis = new FileInputStream(MYSTERY_FILE)) {
+            int b;
+            while ((b = fis.read()) != -1) {
+                count++;
+                if (b < min) {min = b;}
+                if (b > max) {max = b;}
+                sum += b;
+            }
+            System.out.println("Total Bytes: " + count);
+            System.out.println("Minimum Byte Value: " + min);
+            System.out.println("Maximum Byte Value: " + max);
+            System.out.println("Average Byte Value: " + (double)sum/count);
+        } catch (FileNotFoundException e) {
+            System.err.println("Error: File not found - " + MYSTERY_FILE);
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        }
     }
     
     /**
